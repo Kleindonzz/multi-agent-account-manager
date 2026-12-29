@@ -893,6 +893,80 @@ pub async fn fetch_sponsors(
   SponsorsPayload::disabled()
 }
 
+pub async fn invalidate_sponsors_cache() {
+  SPONSORS_CACHE_GEN.fetch_add(1, Ordering::SeqCst);
+  if let Some(lock) = SPONSORS_CACHE.get() {
+    let mut guard = lock.lock().await;
+    *guard = None;
+  }
+}
+
+pub async fn invalidate_lottery_cache() {
+  LOTTERY_CACHE_GEN.fetch_add(1, Ordering::SeqCst);
+  if let Some(lock) = LOTTERY_CACHE.get() {
+    let mut guard = lock.lock().await;
+    *guard = None;
+  }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnnouncementItem {
+  #[serde(default)]
+  pub id: String,
+  #[serde(default)]
+  pub title: String,
+  #[serde(default)]
+  pub title_en: String,
+  #[serde(default)]
+  pub body: String,
+  #[serde(default)]
+  pub body_en: String,
+  #[serde(default)]
+  pub level: String,
+  #[serde(default)]
+  pub display_mode: String,
+  #[serde(default)]
+  pub action_text: String,
+  #[serde(default)]
+  pub action_text_en: String,
+  #[serde(default)]
+  pub action_url: String,
+  #[serde(default)]
+  pub pinned: bool,
+  #[serde(default)]
+  pub updated_at_ms: i64,
+  #[serde(default, flatten)]
+  pub extra: std::collections::HashMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AnnouncementsPayload {
+  pub version: i64,
+  pub updated_at_ms: i64,
+  pub items: Vec<AnnouncementItem>,
+  #[serde(default, flatten)]
+  pub extra: std::collections::HashMap<String, Value>,
+}
+
+impl AnnouncementsPayload {
+  pub fn empty() -> Self {
+    Self {
+      version: 0,
+      updated_at_ms: 0,
+      items: Vec::new(),
+      extra: std::collections::HashMap::new(),
+    }
+  }
+}
+
+struct AnnouncementsCacheEntry {
+  cache_key: String,
+  fetched_at: Instant,
+  payload: AnnouncementsPayload,
+}
+
 static ANNOUNCEMENTS_CACHE: OnceCell<Mutex<Option<AnnouncementsCacheEntry>>> = OnceCell::const_new();
 
 pub async fn fetch_announcements(
