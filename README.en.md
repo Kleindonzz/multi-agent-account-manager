@@ -10,10 +10,68 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
 
-> **Website**: [diehao.ldjx7.qzz.io](https://diehao.ldjx7.qzz.io) | **Visual Guide**: [diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide)
+> **Website**: [diehao.ldjx7.qzz.io](https://diehao.ldjx7.qzz.io) | **Visual Guide**: [diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide) | **Telegram**: [Join](https://t.me/+MvesIGdQFGxiODk9) | **QQ Group 3**: **`1138663613`**
 
 [Quick Start](#3-minute-quick-start) · [Features](#key-features) · [Screenshots](#screenshots) · [Download](#download--installation) · [Development](#local-development)
 
+<!-- SPONSORS:START -->
+## Sponsors
+
+> Sponsored by third parties. Diehao is not affiliated with or liable for these services.
+
+<table>
+  <tr>
+    <td align="center" width="410">
+      <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/yund-poster-wide.jpg?v=20261222" alt="YunD.Pro 云巅" width="360" /></a><br />
+      <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer"><strong>YunD.Pro 云巅</strong></a> <code>批发低至1元</code> · <a href="https://api.diehao.top/r/sp/yund_pro?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>叠号专属 Muse CK 号一键导入，AI 订阅代充 · 成品号 · 邮箱</sub>
+    </td>
+    <td align="center" width="410">
+      <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/pepeip-poster-wide.jpg?v=20261222e" alt="PepeIP" width="360" /></a><br />
+      <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer"><strong>PepeIP</strong></a> <code>赞助商</code> · <a href="https://api.diehao.top/r/sp/pepeip?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>海外原生静态住宅 IP 与跨境业务服务器资源，适用于跨境电商与海外业务环境</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="410">
+      <a href="https://api.diehao.top/r/sp/proxylane?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/proxylane-readme-en.png?v=20261224" alt="ProxyLane" width="360" /></a><br />
+      <a href="https://api.diehao.top/r/sp/proxylane?src=readme" target="_blank" rel="noopener noreferrer"><strong>ProxyLane</strong></a> <code>7 折优惠</code> · <a href="https://api.diehao.top/r/sp/proxylane?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>One static home IP per account in 20+ countries: dedicated, the same IP for the whole term, unlimited traffic, HTTP and SOCKS5. Also residential pools in 195 countries with {session} sticky sessions up to 72 hours, 98.7% of IPs rated low risk by Scamalytics. Use code DIEHAO30 for 30% off, one use per account.</sub>
+    </td>
+    <td align="center" width="410">
+      <a href="https://api.diehao.top/r/sp/tankproxy?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/tankproxy-readme-en.jpg?v=20261228" alt="TankProxy" width="360" /></a><br />
+      <a href="https://api.diehao.top/r/sp/tankproxy?src=readme" target="_blank" rel="noopener noreferrer"><strong>TankProxy</strong></a> <code>免费测试</code> · <a href="https://api.diehao.top/r/sp/tankproxy?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>Native residential static IPs with dual-ISP lines and full protocol support (HTTP / SOCKS5 / SS / WG). Enterprise customization and free trial available.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="410">
+      <a href="https://api.diehao.top/r/sp/ylcove?src=readme" target="_blank" rel="noopener noreferrer"><img src="https://api.diehao.top/sponsors/ylcove-readme-en.jpg?v=20261229" alt="Ylcove 依鹿云" width="360" /></a><br />
+      <a href="https://api.diehao.top/r/sp/ylcove?src=readme" target="_blank" rel="noopener noreferrer"><strong>Ylcove 依鹿云</strong></a> <code>9折 ¥18/月起</code> · <a href="https://api.diehao.top/r/sp/ylcove?src=readme" target="_blank" rel="noopener noreferrer">Visit ↗</a><br /><sub>Let ideas grow. Cloud VPS and global deployment resources for AI Agents, websites, sync servers, and automation projects. From ¥20/mo — 10% off for Diehao users (¥18/mo) with code 96YQ4594.</sub>
+    </td>
+    <td width="410"></td>
+  </tr>
+</table>
+<!-- SPONSORS:END -->
+
+## Join the Community
+
+<table>
+  <tr>
+    <td align="center"><img src="public/community-qr-2.jpg" alt="QQ Group 3 QR Code" width="170" /><br/><sub><b>QQ Group 3</b><br/><code>1138663613</code></sub></td>
+    <td align="center"><img src="public/community-wechat-qr-2.jpg" alt="WeChat Group 4 QR Code" width="170" /><br/><sub><b>WeChat Group 4</b><br/>Scan to join</sub></td>
+    <td align="center"><img src="public/community-qr.jpg" alt="Author QQ QR Code" width="170" /><br/><sub><b>Author QQ</b><br/><code>550964438</code></sub></td>
+    <td align="center"><img src="public/community-wechat-qr.jpg" alt="Author WeChat QR Code" width="170" /><br/><sub><b>Author WeChat</b><br/>Personal contact</sub></td>
+  </tr>
+</table>
+
+> Bug reports, feature requests & workflows | [Telegram](https://t.me/+MvesIGdQFGxiODk9) · [X (`@ldjx_7`)](https://x.com/ldjx_7)
+
+## Token Sponsor
+
+If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open source, completely optional!).
+
+<p>
+  <img src="public/sponsor-wechat.jpg" alt="WeChat Pay QR Code" width="170" />
+  <img src="public/sponsor-alipay.jpg" alt="Alipay QR Code" width="170" />
+  <img src="public/sponsor-binance.png" alt="Binance Pay QR Code" width="170" />
+</p>
 
 ---
 
