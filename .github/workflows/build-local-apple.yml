@@ -121,6 +121,8 @@ jobs:
           xcodegen --version
           command -v pod >/dev/null 2>&1 || brew install cocoapods
       - run: npm ci
+      - name: Install llvm-tools for swift-rs symbol export
+        run: rustup component add llvm-tools
       - name: Build unsigned iOS IPA
         env:
           DIEHAO_EDITION: community
