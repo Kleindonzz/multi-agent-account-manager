@@ -5082,7 +5082,6 @@ async function openSpecialThanksModal(force = false): Promise<void> {
 }
 
 const WELFARE_SEEN_LOTTERY_KEY = "maam_welfare_seen_lottery_v1";
-const seenSponsorImpressions = new Set<string>();
 
 let topbarRefreshing = false;
 
@@ -5309,24 +5308,8 @@ async function openAnnouncementsModal(): Promise<void> {
   await setModal({ kind: "announcements", loading: false });
 }
 
-function trackSponsorImpressions(items: SponsorItem[], slot: "welfare" | "proxy_pool" | "account_proxy" | "banner" | "sidebar_card"): void {
-  const prefix =
-    slot === "proxy_pool"
-      ? "sp.pp.imp."
-      : slot === "account_proxy"
-        ? "sp.ap.imp."
-        : slot === "banner"
-          ? "sp.bn.imp."
-          : slot === "sidebar_card"
-            ? "sp.sb.imp."
-            : "sp.imp.";
-  for (const sp of items) {
-    if (!sp?.id) continue;
-    const key = `${prefix}${sp.id}`;
-    if (seenSponsorImpressions.has(key)) continue;
-    seenSponsorImpressions.add(key);
-    trackFeature(key);
-  }
+function trackSponsorImpressions(_items: SponsorItem[], _slot: "welfare" | "proxy_pool" | "account_proxy" | "banner" | "sidebar_card"): void {
+  // Sponsor ads removed: no impression tracking.
 }
 
 function isSponsorInSlot(item: SponsorItem, slot: "welfare" | "proxy_pool" | "account_proxy" | "banner" | "sidebar_card"): boolean {
@@ -5338,33 +5321,23 @@ function isSponsorInSlot(item: SponsorItem, slot: "welfare" | "proxy_pool" | "ac
 }
 
 function getActiveWelfareSponsors(): SponsorItem[] {
-  const sp = welfareState.sponsors;
-  if (!sp || !sp.enabled || !Array.isArray(sp.items) || sp.items.length === 0) return [];
-  return sp.items.filter((it) => it.enabled !== false && isSponsorInSlot(it, "welfare"));
+  return []; // Sponsor ads removed.
 }
 
 function getActiveProxyPoolSponsors(): SponsorItem[] {
-  const sp = welfareState.sponsors;
-  if (!sp || !sp.enabled || !Array.isArray(sp.items) || sp.items.length === 0) return [];
-  return sp.items.filter((it) => it.enabled !== false && isSponsorInSlot(it, "proxy_pool"));
+  return []; // Sponsor ads removed.
 }
 
 function getActiveAccountProxySponsors(): SponsorItem[] {
-  const sp = welfareState.sponsors;
-  if (!sp || !sp.enabled || !Array.isArray(sp.items) || sp.items.length === 0) return [];
-  return sp.items.filter((it) => it.enabled !== false && isSponsorInSlot(it, "account_proxy"));
+  return []; // Sponsor ads removed.
 }
 
 function getActiveBannerSponsors(): SponsorItem[] {
-  const sp = welfareState.sponsors;
-  if (!sp || !sp.enabled || !Array.isArray(sp.items) || sp.items.length === 0) return [];
-  return sp.items.filter((it) => it.enabled !== false && isSponsorInSlot(it, "banner"));
+  return []; // Sponsor ads removed.
 }
 
 function getActiveSidebarSponsors(): SponsorItem[] {
-  const sp = welfareState.sponsors;
-  if (!sp || !sp.enabled || !Array.isArray(sp.items) || sp.items.length === 0) return [];
-  return sp.items.filter((it) => it.enabled !== false && isSponsorInSlot(it, "sidebar_card"));
+  return []; // Sponsor ads removed.
 }
 
 function isSponsorBannerDismissible(): boolean {
@@ -5906,8 +5879,6 @@ if (typeof document !== "undefined") {
       ev.preventDefault();
       ev.stopPropagation();
       const code = copyBtn.dataset.sponsorCopy ?? "";
-      const spId = copyBtn.dataset.sponsorId ?? "";
-      if (spId) trackFeature(`sp.cpy.${spId}`);
       void copyTextWithFlash(code, copyBtn, t("已复制"));
       return;
     }
@@ -6384,7 +6355,7 @@ async function refreshWelfareData(force = false, silent = true): Promise<void> {
       .join(",");
   const prevBannerSig = sigOf(getVisibleBannerSponsors());
   const prevSidebarSig = sigOf(getVisibleSidebarSponsors());
-  const prevSponsorsKey = `${getActiveWelfareSponsors().length}|${prevBannerSig}|${prevSidebarSig}|${isSponsorBannerDismissible()}|${getSponsorSidebarLayout()}|${welfareState.sponsors?.carouselIntervalSec ?? 6}|${welfareState.sponsors?.carouselOrder ?? "weight"}|${welfareState.sponsors?.entryText ?? ""}|${welfareState.sponsors?.entryBadge ?? ""}`;
+  const prevSponsorsKey = `${getActiveWelfareSponsors().length}|${prevBannerSig}|${prevSidebarSig}|${isSponsorBannerDismissible()}|${getSponsorSidebarLayout()}||||`;
   const prevPoolSig = sigOf(getActiveProxyPoolSponsors());
   const prevAccountProxySig = sigOf(getActiveAccountProxySponsors());
   const prevUnclaimed = getUnclaimedWinsCount();
@@ -6394,8 +6365,7 @@ async function refreshWelfareData(force = false, silent = true): Promise<void> {
       const prevAnnKey = (welfareState.announcements?.items ?? [])
         .map((it) => `${it.id}:${it.updatedAtMs}`)
         .join(",");
-      const [sp, annRes, lt, winsRes] = await Promise.all([
-        invoke<SponsorsPayload>("get_sponsors", { force }).catch(() => null),
+      const [annRes, lt, winsRes] = await Promise.all([
         invoke<AnnouncementsPayload>("get_announcements", { force }).catch(() => null),
         invoke<LotteryCurrentPayload>("get_current_lottery", { force }).catch(() => null),
         loggedInAtStart
@@ -6403,7 +6373,7 @@ async function refreshWelfareData(force = false, silent = true): Promise<void> {
           : Promise.resolve(null),
       ]);
       if (seq !== welfareRefreshSeq) return;
-      if (sp) welfareState.sponsors = sp;
+      welfareState.sponsors = null; // Sponsor ads removed: never fetched.
       if (annRes) welfareState.announcements = annRes;
       if (lt) {
         welfareState.lottery = lt;
@@ -6438,7 +6408,7 @@ async function refreshWelfareData(force = false, silent = true): Promise<void> {
       const nextTopbar = hasTopbarWelfareEntry();
       const nextBannerSig = sigOf(getVisibleBannerSponsors());
       const nextSidebarSig = sigOf(getVisibleSidebarSponsors());
-      const nextSponsorsKey = `${getActiveWelfareSponsors().length}|${nextBannerSig}|${nextSidebarSig}|${isSponsorBannerDismissible()}|${getSponsorSidebarLayout()}|${welfareState.sponsors?.carouselIntervalSec ?? 6}|${welfareState.sponsors?.carouselOrder ?? "weight"}|${welfareState.sponsors?.entryText ?? ""}|${welfareState.sponsors?.entryBadge ?? ""}`;
+      const nextSponsorsKey = `${getActiveWelfareSponsors().length}|${nextBannerSig}|${nextSidebarSig}|${isSponsorBannerDismissible()}|${getSponsorSidebarLayout()}||||`;
       const nextPoolSig = sigOf(getActiveProxyPoolSponsors());
       const nextAccountProxySig = sigOf(getActiveAccountProxySponsors());
       const nextUnclaimed = getUnclaimedWinsCount();
@@ -6478,28 +6448,8 @@ async function refreshWelfareData(force = false, silent = true): Promise<void> {
   return task;
 }
 
-async function openSponsorsModal(force = false): Promise<void> {
-  const initialItems = getActiveWelfareSponsors();
-  trackSponsorImpressions(initialItems, "welfare");
-  await setModal({
-    kind: "sponsors",
-    category: "all",
-    loading: !welfareState.loaded || force,
-  });
-
-  if (!welfareState.loaded || force) {
-    await refreshWelfareData(force, false);
-    if (modal.kind === "sponsors") {
-      const nextItems = getActiveWelfareSponsors();
-      if (nextItems.length === 0) {
-        await setModal({ kind: "none" });
-        return;
-      }
-      trackSponsorImpressions(nextItems, "welfare");
-      modal.loading = false;
-      rerenderPreservingScroll();
-    }
-  }
+async function openSponsorsModal(_force = false): Promise<void> {
+  // Sponsor ads removed.
 }
 
 type TurnstileAction = "email_send" | "register";
@@ -6685,12 +6635,7 @@ async function openWelfareModal(preferredTab?: "lottery" | "wins", force = false
 }
 
 function renderSponsorsTopbarChip(): string {
-  const entry = getSponsorsEntryDisplay();
-  if (!entry) return "";
-  const badgeHtml = entry.badge
-    ? `<span class="welfare-entry-badge accent">${escapeHtml(entry.badge)}</span>`
-    : "";
-  return `<button id="topbar-sponsors-btn" class="lg-topbar-chip sponsors-chip ${modal.kind === "sponsors" ? "active" : ""}" title="${escapeHtml(entry.text)}" type="button"><span>${escapeHtml(entry.text)}</span>${badgeHtml}</button>`;
+  return ""; // Sponsor ads removed.
 }
 
 function renderWelfareTopbarChip(): string {
@@ -13942,15 +13887,6 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           </div>
           <input id="appearance-perf-mode" class="setting-checkbox" type="checkbox" ${appearanceConfig.performanceMode ? "checked" : ""} />
         </label>
-        ${isSponsorBannerDismissible() && (getActiveBannerSponsors().length > 0 || getActiveSidebarSponsors().length > 0 || isSponsorBannerPermanentlyHidden()) ? `
-        <label class="setting-row" style="padding:4px 0 0;" for="appearance-sponsor-banner-enabled">
-          <div>
-            <div class="appearance-title">${tHtml("显示赞助专区与横幅")}</div>
-            <div class="appearance-sub">${tHtml("关闭后永久隐藏首页横幅与左侧赞助专区，不影响顶部「赞助商」入口")}</div>
-          </div>
-          <input id="appearance-sponsor-banner-enabled" class="setting-checkbox" type="checkbox" ${!isSponsorBannerPermanentlyHidden() ? "checked" : ""} />
-        </label>
-        ` : ""}
       </div>
       <div class="modal-hint">${tHtml("本页外观与毛玻璃选项即时生效并自动保存在本地；其余分页设置请点击右下角「保存」。")}</div>
     `;
@@ -25002,13 +24938,11 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
 
   document.querySelector("#topbar-sponsors-btn")?.addEventListener("click", () => {
     if (modal.kind !== "none") return;
-    trackFeature("sponsors.open");
     void openSponsorsModal(false);
   });
 
   document.querySelector("#mobile-sponsors-btn")?.addEventListener("click", () => {
     if (modal.kind !== "none") return;
-    trackFeature("sponsors.open");
     void openSponsorsModal(false);
   });
 

@@ -22,7 +22,7 @@
 | 云同步 / WebDAV | 用户配置的自建服务 / WebDAV 地址，或官方同步服务（仅官方版） | 端到端加密密文、设备元信息 | 默认未登录 / 未启用 | 设置 → 云同步中退出或关闭 | 客户端 E2EE 加密，口令仅在本地保管，服务端不保存口令 |
 | 可选使用统计（遥测） | 官方版 `${DIEHAO_SERVER_URL}/v1/telemetry/batch` | 当日轮换的临时匿名 ID（`day-<32位hex>`，不写盘）、版本号、平台、架构、语言、功能使用计数 | **默认开启**（官方版） | 设置 → 网络与诊断 → 展开「隐私与统计选项」→ 取消勾选「可选使用统计」立即停止 | **不携带云账号 Bearer Token**，不含账号、Cookie、对话正文、提示词或代理地址；社区版无此请求 |
 | 手动诊断日志上报 | 官方版 `${DIEHAO_SERVER_URL}/v1/diagnostics/report` | 临时 ID、版本、平台、用户选填简述、自动脱敏后的运行日志 | **仅用户手动点击**「一键上报日志」时 | 不点击即永不发送；支持先预览或仅导出本地文件 | 上传前自动剥离 Cookie、Token、密钥、邮箱、手机号与本机用户名 |
-| 公告与赞助商 | 官方版 `${DIEHAO_SERVER_URL}/v1/announcements/latest`、`/v1/sponsors/latest` | 无个人数据（仅常规 HTTP 请求） | 官方版启动及定时拉取 | 可在设置中隐藏赞助商展示；社区版无此请求 | 仅下发公共配置 |
+| 公告 | 官方版 `${DIEHAO_SERVER_URL}/v1/announcements/latest` | 无个人数据（仅常规 HTTP 请求） | 官方版启动及定时拉取 | 社区版无此请求 | 仅下发公共配置；赞助商广告已移除，不再请求 `/v1/sponsors/latest` |
 | 应用更新 / 前端热更新 / 站点适配 | GitHub Releases (`latest.json` / `latest-community.json`)；官方版另有 `${DIEHAO_SERVER_URL}/v1/releases/latest` 等 | 无账号 Cookie 或对话数据 | 检查更新时 | 社区版仅查询公开 GitHub Releases（独立发布页 `vX.Y.Z-community`） | 产物附带 SHA-256 校验，热更新与适配器经 Ed25519 签名校验 |
 
 ## 三、如何自行核验
