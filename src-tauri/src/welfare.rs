@@ -967,6 +967,7 @@ struct AnnouncementsCacheEntry {
   payload: AnnouncementsPayload,
 }
 
+
 static ANNOUNCEMENTS_CACHE: OnceCell<Mutex<Option<AnnouncementsCacheEntry>>> = OnceCell::const_new();
 
 pub async fn fetch_announcements(
