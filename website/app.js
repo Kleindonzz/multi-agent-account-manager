@@ -413,7 +413,28 @@
   let activeQr = null;
   let detectedOs = detectOs();
 
-  const QR_INFO = {}; // community QR promotion removed
+  const QR_INFO = {
+    qq2: {
+      src: "./assets/community-qr-2.jpg",
+      zh: "QQ 交流 3群（1138663613）",
+      en: "QQ Group 3 (1138663613)",
+    },
+    wechat2: {
+      src: "./assets/community-wechat-qr-2.jpg",
+      zh: "微信交流 4群（扫码入群）",
+      en: "WeChat Group 4 (Scan to join)",
+    },
+    qq: {
+      src: "./assets/community-qr.jpg",
+      zh: "作者 QQ（550964438）",
+      en: "Author QQ (550964438)",
+    },
+    wechat: {
+      src: "./assets/community-wechat-qr.jpg",
+      zh: "作者个人微信（扫码加好友）",
+      en: "Author WeChat (Scan to add)",
+    },
+  };
 
   function detectOs() {
     const ua = navigator.userAgent || "";

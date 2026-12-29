@@ -1515,6 +1515,7 @@ const COMMUNITY_QR_JSON_URL: &str =
   "https://raw.githubusercontent.com/ldjx7/multi-agent-account-manager/main/community.json";
 const COMMUNITY_DISCUSSIONS_URL: &str =
   "https://github.com/ldjx7/multi-agent-account-manager/discussions";
+const COMMUNITY_TELEGRAM_URL: &str = "https://t.me/+MvesIGdQFGxiODk9";
 const MAX_QR_IMAGE_BYTES: usize = 2 * 1024 * 1024;
 static COMMUNITY_QR_CACHE: tokio::sync::OnceCell<
   tokio::sync::Mutex<Option<(std::time::Instant, CommunityQrInfo)>>,
@@ -1557,16 +1558,16 @@ struct RemoteCommunityConfig {
 
 fn fallback_community_qr() -> CommunityQrInfo {
   CommunityQrInfo {
-    title: String::new(),
-    subtitle: String::new(),
+    title: "加入「叠号」AI交流群".to_string(),
+    subtitle: "问题反馈 · 许愿新 AI 平台适配 · 交流多账号玩法".to_string(),
     qr_data_url: None,
     wechat_qr_data_url: None,
     qr2_data_url: None,
     wechat_qr2_data_url: None,
-    wechat_id: String::new(),
-    qq_group2: String::new(),
-    telegram_url: String::new(),
-    group_tip: String::new(),
+    wechat_id: "550964438".to_string(),
+    qq_group2: "1138663613".to_string(),
+    telegram_url: COMMUNITY_TELEGRAM_URL.to_string(),
+    group_tip: "1/2群已满：QQ 可加 3群 1138663613，微信可扫码加入 4群 / 添加作者 QQ 550964438 或个人微信。".to_string(),
     github_url: COMMUNITY_DISCUSSIONS_URL.to_string(),
     updated_at: None,
     source: "fallback".to_string(),
@@ -1700,9 +1701,26 @@ async fn load_remote_community_qr() -> Result<CommunityQrInfo, String> {
   Ok(info)
 }
 
-pub async fn fetch_community_qr(_force: bool) -> Result<CommunityQrInfo, String> {
-  // Community QR promotion removed: never fetch remote community config.
-  Ok(fallback_community_qr())
+pub async fn fetch_community_qr(force: bool) -> Result<CommunityQrInfo, String> {
+  let cache_lock = COMMUNITY_QR_CACHE
+    .get_or_init(|| async { tokio::sync::Mutex::new(None) })
+    .await;
+  if !force {
+    let guard = cache_lock.lock().await;
+    if let Some((fetched_at, ref cached)) = *guard {
+      if fetched_at.elapsed() < std::time::Duration::from_secs(600) {
+        return Ok(cached.clone());
+      }
+    }
+  }
+
+  let info = match load_remote_community_qr().await {
+    Ok(remote) => remote,
+    Err(_) => fallback_community_qr(),
+  };
+  let mut guard = cache_lock.lock().await;
+  *guard = Some((std::time::Instant::now(), info.clone()));
+  Ok(info)
 }
 
 const SPECIAL_THANKS_JSON_URL: &str =
@@ -1910,7 +1928,29 @@ fn build_thanks_base(cfg: &RemoteThanksConfig, source: &str) -> SpecialThanksInf
 }
 
 fn fallback_special_thanks() -> SpecialThanksInfo {
-  build_thanks_base(&RemoteThanksConfig::default(), "fallback")
+  let cfg = serde_json::from_str::<RemoteThanksConfig>(include_str!("../../thanks.json"))
+    .unwrap_or_default();
+  let mut info = build_thanks_base(&cfg, "fallback");
+  let map_plain = |entries: Vec<RemoteThanksEntry>| {
+    entries
+      .into_iter()
+      .filter(|e| !e.name.trim().is_empty())
+      .take(120)
+      .map(|e| SpecialThanksItem {
+        name: e.name.trim().chars().take(40).collect(),
+        avatar_data_url: None,
+        note: e
+          .note
+          .map(|s| s.trim().chars().take(80).collect::<String>())
+          .filter(|s| !s.is_empty()),
+      })
+      .collect()
+  };
+  info.qq = map_plain(cfg.qq);
+  info.wechat = map_plain(cfg.wechat);
+  info.alipay = map_plain(cfg.alipay);
+  info.binance = map_plain(cfg.binance);
+  info
 }
 
 fn parse_remote_thanks_config(val: serde_json::Value) -> Result<RemoteThanksConfig, String> {
@@ -2004,9 +2044,31 @@ fn special_thanks_has_entries(info: &SpecialThanksInfo) -> bool {
     || !info.binance.is_empty()
 }
 
-pub async fn fetch_special_thanks(_force: bool) -> Result<SpecialThanksInfo, String> {
-  // Donation/thanks promotion removed: never fetch remote thanks config.
-  Ok(fallback_special_thanks())
+pub async fn fetch_special_thanks(force: bool) -> Result<SpecialThanksInfo, String> {
+  let cache_lock = SPECIAL_THANKS_CACHE
+    .get_or_init(|| async { tokio::sync::Mutex::new(None) })
+    .await;
+  if !force {
+    let guard = cache_lock.lock().await;
+    if let Some((fetched_at, ref cached)) = *guard {
+      let ttl = if cached.source != "fallback" && special_thanks_has_entries(cached) {
+        std::time::Duration::from_secs(600)
+      } else {
+        std::time::Duration::from_secs(30)
+      };
+      if fetched_at.elapsed() < ttl {
+        return Ok(cached.clone());
+      }
+    }
+  }
+
+  let info = match load_remote_special_thanks().await {
+    Ok(remote) => remote,
+    Err(_) => fallback_special_thanks(),
+  };
+  let mut guard = cache_lock.lock().await;
+  *guard = Some((std::time::Instant::now(), info.clone()));
+  Ok(info)
 }
 
 #[cfg(test)]
