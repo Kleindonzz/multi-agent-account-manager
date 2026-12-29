@@ -10,33 +10,10 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
 
-> **Website**: [diehao.ldjx7.qzz.io](https://diehao.ldjx7.qzz.io) | **Visual Guide**: [diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide) | **Telegram**: [Join](https://t.me/+MvesIGdQFGxiODk9) | **QQ Group 3**: **`1138663613`**
+> **Website**: [diehao.ldjx7.qzz.io](https://diehao.ldjx7.qzz.io) | **Visual Guide**: [diehao.ldjx7.qzz.io/guide](https://diehao.ldjx7.qzz.io/guide)
 
 [Quick Start](#3-minute-quick-start) · [Features](#key-features) · [Screenshots](#screenshots) · [Download](#download--installation) · [Development](#local-development)
 
-
-## Join the Community
-
-<table>
-  <tr>
-    <td align="center"><img src="public/community-qr-2.jpg" alt="QQ Group 3 QR Code" width="170" /><br/><sub><b>QQ Group 3</b><br/><code>1138663613</code></sub></td>
-    <td align="center"><img src="public/community-wechat-qr-2.jpg" alt="WeChat Group 4 QR Code" width="170" /><br/><sub><b>WeChat Group 4</b><br/>Scan to join</sub></td>
-    <td align="center"><img src="public/community-qr.jpg" alt="Author QQ QR Code" width="170" /><br/><sub><b>Author QQ</b><br/><code>550964438</code></sub></td>
-    <td align="center"><img src="public/community-wechat-qr.jpg" alt="Author WeChat QR Code" width="170" /><br/><sub><b>Author WeChat</b><br/>Personal contact</sub></td>
-  </tr>
-</table>
-
-> Bug reports, feature requests & workflows | [Telegram](https://t.me/+MvesIGdQFGxiODk9) · [X (`@ldjx_7`)](https://x.com/ldjx_7)
-
-## Token Sponsor
-
-If Diehao saves you time, feel free to sponsor a few AI tokens ☕ (free & open source, completely optional!).
-
-<p>
-  <img src="public/sponsor-wechat.jpg" alt="WeChat Pay QR Code" width="170" />
-  <img src="public/sponsor-alipay.jpg" alt="Alipay QR Code" width="170" />
-  <img src="public/sponsor-binance.png" alt="Binance Pay QR Code" width="170" />
-</p>
 
 ---
 
