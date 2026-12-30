@@ -1,0 +1,77 @@
+name: Build Apple (local runner)
+
+# macOS/iOS builds run on the self-hosted Apple runner (the developer's
+# Mac) so GitHub-hosted macOS minutes are not consumed. Manual dispatch
+# only. Artifacts only: this workflow never creates or touches a Release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-local-apple
+  cancel-in-progress: false
+
+jobs:
+  macos:
+    name: macOS universal (.dmg)
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          node -v
+          rustc -V
+          cargo -V
+      - name: Install frontend dependencies
+        run: npm ci --ignore-scripts
+      - name: Ensure Rust targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Build macOS universal app
+        env:
+          # Ad-hoc signing only, same as the release workflow.
+          APPLE_SIGNING_IDENTITY: "-"
+        run: npm run tauri -- build --target universal-apple-darwin
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist-apple
+          find src-tauri/target/universal-apple-darwin/release/bundle -maxdepth 2 -type f \( -name '*.dmg' -o -name '*.app.tar.gz' \) -exec cp -v {} dist-apple/ \;
+          ls -lh dist-apple
+      - uses: actions/upload-artifact@v4
+        with:
+          name: account-manager-macos-universal
+          path: dist-apple/
+          if-no-files-found: error
+
+  ios:
+    name: iOS unsigned (.ipa)
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          node -v
+          rustc -V
+      - name: Install frontend dependencies
+        run: npm ci --ignore-scripts
+      - name: Ensure Rust targets
+        run: rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - name: Build iOS unsigned IPA
+        run: bash scripts/build-ios-ipa.sh
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist-apple
+          find . -maxdepth 4 -name '*.ipa' -not -path './node_modules/*' -exec cp -v {} dist-apple/ \;
+          ls -lh dist-apple
+      - uses: actions/upload-artifact@v4
+        with:
+          name: account-manager-ios-unsigned
+          path: dist-apple/
+          if-no-files-found: error
